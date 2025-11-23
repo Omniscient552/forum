@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/web/static/css/styles.css">
+    <link rel="shortcut icon" href="/web/static/favicon/Icon.ico" type="image/x-icon">
+</head>
+<body>
+    <main class="container-error">
+        <h1>Error {{.ErrorCode}}</h1>
+        <p>{{.ErrorMessage}}</p>
+        <a href="/" class="btn btn-primary" title="Back to home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Back to Home
+        </a>
+    </main>
+
+    <footer>
+        <p>© 2025 Forum. All rights reserved.</p>
+    </footer>
+
+    <script src="/web/static/js/script.js"></script>
+</body>
+</html>

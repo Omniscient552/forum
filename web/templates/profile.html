@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/web/static/css/styles.css">
+    <link rel="shortcut icon" href="/web/static/favicon/Icon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/posts/new">Create Post</a>
+                <a href="/profile" class="active">Profile</a>
+                <a href="/logout">Sign out({{if .Username}}{{.Username}}{{end}})</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-mobile">
+                <a href="/">Home</a>
+                <a href="/posts/new">Create Post</a>
+                <a href="/profile">Profile</a>
+                <a href="/logout">Sign out({{if .Username}}{{.Username}}{{end}})</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <a href="/" class="btn" title="Back to home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Back to Home
+        </a>
+
+        <h1>Profile</h1>
+        <div class="profile-filters">
+            <a href="/profile?filter=my+posts" class="btn" {{if eq .Filter "my posts"}}btn-primary{{end}}>My Posts</a>
+            <a href="/profile?filter=like+post" class="btn" {{if eq .Filter "like post"}}btn-primary{{end}}>Liked Posts</a>
+            <a href="/profile?filter=like+comment" class="btn" {{if eq .Filter "like comment"}}btn-primary{{end}}>Liked Comments</a>
+        </div>
+
+        {{if eq .Filter "my posts"}}
+            {{if .Posts}}
+                <ul class="post-list">
+                    {{range .Posts}}
+                        <li>
+                            <div class="avatar">{{slice .UserName 0 1 | upper}}</div>
+                            <a href="/posts/{{.ID}}">{{.Title}}</a>
+                            <p class="post-meta">by {{.UserName}}, created at: {{.CreatedAtStr}}</p>
+                            <div class="post-actions">
+                                <form action="/posts/{{.ID}}/like" method="POST">
+                                    <button type="submit" class="btn" title="Like post">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
+                                        </svg>
+                                        {{.LikesCount}}
+                                    </button>
+                                </form>
+
+                                 <form action="/posts/{{.ID}}/dislike" method="POST">
+                                     <button type="submit" class="btn" title="Dislike post">
+                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                             <path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/>
+                                         </svg>
+                                         {{.DislikesCount}}
+                                     </button>
+                                 </form>
+                            </div>
+                        </li>
+                    {{end}}
+                </ul>
+            {{else}}
+                <p>No posts yet</p>
+            {{end}}
+        {{else if eq .Filter "like post"}}
+            {{if .Posts}}
+                <ul class="post-list">
+                    {{range .Posts}}
+                        <li>
+                            <div class="avatar">{{slice .UserName 0 1 | upper}}</div>
+                            <a href="/posts/{{.ID}}">{{.Title}}</a>
+                            <p class="post-meta">by {{.UserName}}, created at: {{.CreatedAtStr}}</p>
+                            <div class="post-actions">
+                                <form action="/posts/{{.ID}}/like" method="POST">
+                                    <button type="submit" class="btn" title="Like post">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
+                                        </svg>
+                                        {{.LikesCount}}
+                                    </button>
+                                </form>
+
+                                <form action="/posts/{{.ID}}/dislike" method="POST">
+                                    <button type="submit" class="btn" title="Dislike post">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/>
+                                        </svg>
+                                        {{.DislikesCount}}
+                                    </button>
+                                </form>
+                            </div>
+                        </li>
+                    {{end}}
+                </ul>
+            {{else}}
+                <p>No liked posts yet</p>
+            {{end}}
+        {{else if eq .Filter "like comment"}}
+            {{if .Comments}}
+                <ul class="comment-list">
+                    {{range .Comments}}
+                        <li>
+                            <div class="avatar">{{slice .UserName 0 1 | upper}}</div>
+                            <a href="/posts/{{.PostID}}">Comment on post {{.PostID}}</a>
+                            <p>{{.Content}}</p>
+                            <p class="comment-meta">by {{.UserName}}, created at: {{.CreatedAtStr}}</p>
+                            <div class="comment-actions">
+                                <form action="/posts/{{.PostID}}/comment/{{.ID}}/like" method="POST">
+                                    <button type="submit" class="btn" title="Like comment">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
+                                        </svg>
+                                        {{.LikesCount}}
+                                    </button>
+                                </form>
+
+                                 <form action="/posts/{{.PostID}}/comment/{{.ID}}/dislike" method="POST">
+                                     <button type="submit" class="btn" title="Dislike comment">
+                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                             <path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/>
+                                         </svg>
+                                         {{.DislikesCount}}
+                                     </button>
+                                 </form>
+                            </div>
+                        </li>
+                    {{end}}
+                </ul>
+            {{else}}
+                <p>No liked comments yet</p>
+            {{end}}
+        {{end}}
+    </main>
+
+    <footer>
+        <p>© 2025 Forum. All rights reserved.</p>
+    </footer>
+
+    <script src="/web/static/js/script.js"></script>
+</body>
+</html>

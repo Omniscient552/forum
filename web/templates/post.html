@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/web/static/css/styles.css">
+    <link rel="shortcut icon" href="/web/static/favicon/Icon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                {{if .LoggedIn}}
+                    <a href="/posts/new">Create Post</a>
+                    <a href="/profile">Profile</a>
+                    <a href="/logout">Sign out({{if .Username}}{{.Username}}{{end}})</a>
+                {{else}}
+                    <a href="/login">Sign in</a>
+                    <a href="/registration">Sign up</a>
+                {{end}}
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-mobile">
+                <a href="/">Home</a>
+                {{if .LoggedIn}}
+                    <a href="/posts/new">Create Post</a>
+                    <a href="/profile">Profile</a>
+                    <a href="/logout">Sign out({{if .Username}}{{.Username}}{{end}})</a>
+                {{else}}
+                    <a href="/login">Sign in</a>
+                    <a href="/registration">Sign up</a>
+                {{end}}
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <a href="/" class="btn" title="Back to home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Back to Home
+        </a>
+
+        {{if .Success}}
+            <div class="success">{{.Success}}</div>
+        {{end}}
+
+        {{if .Error}}
+            <div class="error">{{.Error}}</div>
+        {{end}}
+
+        <div class="post">
+            <div class="avatar">{{slice .Post.UserName 0 1 | upper}}</div>
+            <h1>{{.Post.Title}}</h1>
+            <p class="post-meta">by {{.Post.UserName}}, at: {{.Post.CreatedAtStr}}</p>
+            <p>{{.Post.Content}}</p>
+            <div class="post-actions">
+                <form action="/posts/{{.Post.ID}}/like" method="POST">
+                    <button type="submit" class="btn" title="Like post">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
+                        </svg>
+                        {{.Post.LikesCount}}
+                    </button>
+                </form>
+                
+                <form action="/posts/{{.Post.ID}}/dislike" method="POST">
+                    <button type="submit" class="btn" title="Dislike post">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/>
+                        </svg>
+                        {{.Post.DislikesCount}}
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="comment-form">
+            <form action="/posts/{{.Post.ID}}/comment" method="POST" class="form">
+                <textarea name="content" placeholder="Add a comment..." maxlength="2000" required></textarea>
+                <button type="submit" class="btn btn-primary" title="Add comment">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 11.5a8.38 8.38 0 01-8.5 8.5 8.38 8.38 0 01-8.5-8.5 8.38 8.38 0 018.5-8.5c1.9 0 3.6.6 5 1.7"/>
+                        <path d="M17 9l6 3-6 3" transform="rotate(300, 22, 12)"/>
+                    </svg>
+                    Add
+                </button>
+            </form>
+        </div>
+
+        <h2>Comments</h2>
+        <ul class="comment-list">
+            {{if .Comments}}
+                {{range .Comments}}
+                    <li>
+                        <div class="avatar">{{slice .UserName 0 1 | upper}}</div>
+                        <p>{{.Content}}</p>
+                        <p class="comment-meta">by {{.UserName}}, at: {{.CreatedAtStr}}</p>
+                        <div class="comment-actions">
+                            <form action="/posts/{{.PostID}}/comment/{{.ID}}/like" method="POST">
+                                <button type="submit" class="btn" title="Like comment">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
+                                    </svg>
+                                    {{.LikesCount}}
+                                </button>
+                            </form>
+
+                            <form action="/posts/{{.PostID}}/comment/{{.ID}}/dislike" method="POST">
+                                <button type="submit" class="btn" title="Dislike comment">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/>
+                                    </svg>
+                                    {{.DislikesCount}}
+                                </button>
+                            </form>
+                        </div>
+                    </li>
+                {{end}}
+            {{else}}
+                <p>No comments yet</p>
+            {{end}}
+        </ul>
+    </main>
+
+    <footer>
+        <p>© 2025 Forum. All rights reserved.</p>
+    </footer>
+
+    <script src="/web/static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.git
+*.md
+*.log
+.DS_Store
+**/.DS_Store
+**/**/.DS_Store
+*.swp
+*.swo
+*.bak
+tmp/
+vendor/

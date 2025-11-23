@@ -1,0 +1,498 @@
+/* Общие стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #1F2937;
+    background-color: #F9FAFB;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex-grow: 1;
+}
+
+/* Контейнеры */
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.container-account, 
+.container-error {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Навигация */
+header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 1rem 0;
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: #1F2937;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #3B82F6;
+}
+
+.nav-links a.active {
+    color: #3B82F6;
+    border-bottom: 2px solid #3B82F6;
+}
+
+/* Гамбургер-меню */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    position: relative;
+    z-index: 1000;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #1F2937;
+    position: absolute;
+    transition: all 0.3s ease;
+}
+
+.hamburger span:nth-child(1) { top: 5px; }
+.hamburger span:nth-child(2) { top: 12px; }
+.hamburger span:nth-child(3) { top: 19px; }
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg);
+    top: 12px;
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg);
+    top: 12px;
+}
+
+.nav-mobile {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #FFFFFF;
+    padding: 5rem 2rem 2rem;
+    z-index: 999;
+    flex-direction: column;
+    gap: 1.5rem;
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: all 0.3s ease;
+}
+
+.nav-mobile.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.nav-mobile a {
+    color: #1F2937;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.125rem;
+    padding: 0.75rem;
+    transition: color 0.2s ease;
+}
+
+.nav-mobile a:hover {
+    color: #3B82F6;
+}
+
+/* Заголовки */
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 2rem 0 1.5rem;
+}
+
+/* Посты */
+.post-list {
+    list-style: none;
+}
+
+.post-list li {
+    background: #FFFFFF;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #E5E7EB;
+    transition: border-color 0.2s ease;
+    max-width: 100%;
+}
+
+.post-list li:hover {
+    border-color: #3B82F6;
+}
+
+.post-list a {
+    color: #3B82F6;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.post-list a:hover {
+    text-decoration: underline;
+}
+
+.post-meta {
+    color: #6B7280;
+    font-size: 0.875rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.post-meta p {
+    color: #6B7280;
+    font-size: 0.875rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.post-actions {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Пост */
+.post {
+    background: #FFFFFF;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    border: 1px solid #E5E7EB;
+    margin-bottom: 2rem;
+    max-width: 100%;
+}
+
+/* Аватарки */
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: #3B82F6;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-right: 0.75rem;
+}
+
+/* Комментарии */
+.comment-list {
+    list-style: none;
+}
+
+.comment-list pre {
+    color: #000000;
+}
+
+.comment-list a {
+    color: #3B82F6;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.comment-list a:hover {
+    text-decoration: underline;
+}
+
+.comment-list li {
+    background: #FFFFFF;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #E5E7EB;
+    word-break: break-all;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.comment-list, 
+.comment-meta {
+    color: #6B7280;
+    font-size: 0.875rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    color: #3B82F6;
+    border: 1px solid #3B82F6;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.btn:hover {
+    background-color: #3B82F6;
+    color: #FFFFFF;
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-primary {
+    background-color: #3B82F6;
+    color: #FFFFFF;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #2563EB;
+}
+
+/* Подсказки */
+.btn[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    top: -2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1F2937;
+    color: #FFFFFF;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+/* Формы */
+.form {
+    background: #FFFFFF;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    border: 1px solid #E5E7EB;
+    margin: 2rem auto;
+}
+
+.form label {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.form input,
+.form textarea {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+    outline: none;
+    border-color: #3B82F6;
+}
+
+.form textarea {
+    min-height: 200px;
+    max-height: 200px;
+    resize: vertical;
+}
+
+.form, 
+.form-note {
+    color: #6B7280;
+    font-size: 0.875rem;
+    margin-top: -1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Сообщения */
+.error, 
+.success {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    transition: opacity 0.5s ease;
+}
+
+.error {
+    color: #DC2626;
+    background: #FEE2E2;
+}
+
+.success {
+    color: #15803D;
+    background: #DCFCE7;
+}
+
+.error.hidden, .success.hidden {
+    opacity: 0;
+    display: none;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.category-checkbox {
+    display: none;
+}
+
+.category-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.category-checkbox:checked + .category-label {
+    background-color: #3B82F6;
+    color: #FFFFFF;
+    border-color: #3B82F6;
+}
+
+.category-label:hover {
+    border-color: #3B82F6;
+}
+
+/* Загрузочная анимация */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading::before {
+    content: '';
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid #3B82F6;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-right: 0.75rem;
+}
+
+/* Футер */
+footer {
+    background-color: #FFFFFF;
+    color: #6B7280;
+    text-align: center;
+    padding: 1.5rem 0;
+    border-top: 1px solid #E5E7EB;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .form {
+        max-width: 100%;
+        padding: 1.5rem;
+    }
+
+    .post-list li, .post, .comment-list li {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1400px;
+    }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/web/static/css/styles.css">
+    <link rel="shortcut icon" href="/web/static/favicon/Icon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links">
+                <a href="/">Home</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-mobile">
+                <a href="/">Home</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-account">
+        <h1>Sign in</h1>
+        {{if .Error}}
+            <div class="error">{{.Error}}</div>
+        {{end}}
+        <form method="POST" class="form">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" maxlength="20" autofocus required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" maxlength="72" autofocus required>
+            <button type="submit" class="btn btn-primary" title="Sign in">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/>
+                    <polyline points="10 17 15 12 10 7"/>
+                    <line x1="15" y1="12" x2="3" y2="12"/>
+                </svg>
+                Sign in
+            </button>
+        </form>
+        <p>Don't have an account? <a href="/registration">Sign up</a>.</p>
+    </main>
+
+    <footer>
+        <p>© 2025 Forum. All rights reserved.</p>
+    </footer>
+
+    <script src="/web/static/js/script.js"></script>
+</body>
+</html>

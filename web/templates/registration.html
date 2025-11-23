@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/web/static/css/styles.css">
+    <link rel="shortcut icon" href="/web/static/favicon/Icon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links">
+                <a href="/">Home</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-mobile">
+                <a href="/">Home</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-account">
+        <h1>Create your account</h1>
+        {{if .Error}}
+            <div class="error">{{.Error}}</div>
+        {{end}}
+        <form method="POST" class="form">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" maxlength="20" autofocus required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" maxlength="254" autofocus required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" maxlength="72" autofocus required>
+            <label for="repeat-password">Repeat password:</label>
+            <input type="password" id="repeat-password" name="repeatpassword" maxlength="72" autofocus required>
+            <button type="submit" class="btn btn-primary" title="Create account">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                    <circle cx="8.5" cy="7" r="4"/>
+                    <path d="M20 8v6M23 11h-6"/>
+                </svg>
+                Sign up
+            </button>
+        </form>
+        <p>Already have an account? <a href="/login">Sign in</a>.</p>
+    </main>
+
+    <footer>
+        <p>© 2025 Forum. All rights reserved.</p>
+    </footer>
+
+    <script src="/web/static/js/script.js"></script>
+</body>
+</html>

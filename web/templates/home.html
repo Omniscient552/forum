@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/web/static/css/styles.css">
+    <link rel="shortcut icon" href="/web/static/favicon/Icon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links">
+                <a href="/" class="active">Home</a>
+                {{if .LoggedIn}}
+                    <a href="/posts/new">Create Post</a>
+                    <a href="/profile">Profile</a>
+                    <a href="/logout">Sign out({{if .Username}}{{.Username}}{{end}})</a>
+                {{else}}
+                    <a href="/login">Sign in</a>
+                    <a href="/registration">Sign up</a>
+                {{end}}
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-mobile">
+                <a href="/">Home</a>
+                {{if .LoggedIn}}
+                    <a href="/posts/new">Create Post</a>
+                    <a href="/profile">Profile</a>
+                    <a href="/logout">Sign out({{if .Username}}{{.Username}}{{end}})</a>
+                {{else}}
+                    <a href="/login">Sign in</a>
+                    <a href="/regitstration">Sign up</a>
+                {{end}}
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Forum</h1>
+        
+        <form action="/" method="GET" class="filter-search">
+            <label>Filter by category:</label>
+            {{if .Categories}}
+                <select name="category">
+                    <option value="" {{if eq .SelectedCategory 0}}selected{{end}}>All</option>
+                    {{range .Categories}}
+                        <option value="{{.ID}}" {{if eq .ID $.SelectedCategory}}selected{{end}}>{{.CategoryName}}</option>
+                    {{end}}
+                </select>
+            {{else}}
+                <p>No categories yet</p>
+            {{end}}
+            <button type="submit" class="btn" title="Search posts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                Search
+            </button>
+        </form>
+
+        <ul class="post-list">
+            {{if .Post}}
+                {{range .Post}}
+                    <li>
+                        <div class="avatar">{{slice .UserName 0 1 | upper}}</div>
+                        <a href="/posts/{{.ID}}">{{.Title}}</a>
+                        <p class="post-meta">by {{.UserName}}, created at: {{.CreatedAtStr}}</p>
+                        <div class="post-actions">
+                            <form action="/posts/{{.ID}}/like" method="POST">
+                                <button type="submit" class="btn" title="Like post">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
+                                    </svg>
+                                    {{.LikesCount}}
+                                </button>
+                            </form>
+                            <form action="/posts/{{.ID}}/dislike" method="POST">
+                                <button type="submit" class="btn" title="Dislike post">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/>
+                                    </svg>
+                                    {{.DislikesCount}}
+                                </button>
+                            </form>
+                        </div>
+                    </li>
+                {{end}}
+            {{else}}
+                <p>No posts yet</p>
+            {{end}}
+        </ul>
+    </main>
+
+    <footer>
+        <p>© 2025 Forum. All rights reserved.</p>
+    </footer>
+
+    <script src="/web/static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/web/static/css/styles.css">
+    <link rel="shortcut icon" href="/web/static/favicon/Icon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/profile">Profile</a>
+                <a href="/logout">Sign out({{if .Username}}{{.Username}}{{end}})</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-mobile">
+                <a href="/">Home</a>
+                <a href="/profile">Profile</a>
+                <a href="/logout">Sign out({{if .Username}}{{.Username}}{{end}})</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <a href="/" class="btn" title="Back to home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Back to Home
+        </a>
+
+        <h1>Create post</h1>
+        {{if .Error}}
+            <div class="error">{{.Error}}</div>
+        {{end}}
+        <form method="POST" class="form">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" value="{{if .Title}}{{.Title}}{{end}}" maxlength="50" autofocus required>
+            <p class="form-note">*The title can be from 5 to 50 characters</p>
+            <label for="content">Content</label>
+            <textarea id="content" name="content" maxlength="10000" autofocus required>{{if .Content}}{{.Content}}{{end}}</textarea>
+            <p class="form-note">*The content can be from 5 to 10000 characters</p>
+            <label for="categories">Categories</label>
+            <div class="categories">
+                {{if .Categories}}
+                    {{range .Categories}}
+                        <input type="checkbox" id="category-{{.ID}}" name="category" value="{{.ID}}" class="category-checkbox">
+                        <label for="category-{{.ID}}" class="category-label">{{.CategoryName}}</label>
+                    {{end}}
+                {{else}}
+                    <p>No categories available</p>
+                {{end}}
+            </div>
+            <p class="form-note">*You can choose from 1 to 26 categories</p>
+            <button type="submit" class="btn btn-primary" title="Create post">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                Create
+            </button>
+        </form>
+    </main>
+
+    <footer>
+        <p>© 2025 Forum. All rights reserved.</p>
+    </footer>
+
+    <script src="/web/static/js/script.js"></script>
+</body>
+</html>
